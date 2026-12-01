@@ -1,80 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Profile Characters of Gintama">
-    <title>Gintama Profiles</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Character profiles of Gintama including Gintoki Sakata, Kagura Yato, Shinpachi Shimura, the Shinsengumi, and more." />
+  <title>Profiles - Gintama Profiles</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <header>
-        <div class="header-content">
-          <h1>GINTAMA PROFILES</h1>
-          <nav class="main-nav">
-            <ul>
-              <li><a href="index.html">Home</a></li>
-              <li><a href="about.html">About</a></li>
-              <li><a href="profiles.html">Profiles</a></li>
-              <li><a href="https://github.com/rhoii" target="_blank"><i class="fab fa-github"></i> My GitHub</a></li>
-            </ul>
-          </nav>
-        </div>
-    </header>
-      
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <main>
-        <div class="profile-container">
-            <button class="nav-button prev" onclick="prevSlide()">&#10094;</button>
-            <div class="profile" id="gintoki">
-                <img src="images/gintamaanime2017.jpg" alt="Gintoki Sakata">
-                <div class="profile-content">
-                    <p class="name">Gintoki Sakata</p>
-                    <p>
-                        Gintoki Sakata is the main character of the anime and manga series <strong>Gintama</strong>, created by Hideaki Sorachi. He’s a samurai living in a futuristic version of Edo, where aliens known as Amanto have taken over Japan. Gintoki, known for his silver hair and laid-back attitude, was once a legendary warrior during the Joi Wars, fighting against the Amanto. After the war, he became a freelancer, doing odd jobs to make ends meet.
-                    </p>
-                    <audio controls>
-                        <source src="audio/scared_gintoki.mp3" type="audio/mpeg">
-                    </audio>
-                    <div class="button-container">
-                        <button onclick="window.open('https://gintama.fandom.com/wiki/Gintoki_Sakata', '_blank');">LEARN MORE</button>
-                    </div>
-                </div>
-            </div>
-            <div class="profile" id="kagura" style="display: none;">
-                <img src="images/kagura1.jpg" alt="Kagura">
-                <div class="profile-content">
-                    <p class="name">Kagura Yato</p>
-                    <p>
-                        Kagura is a member of one of the strongest and most feared warrior races in the universe. Despite her youthful appearance and innocent demeanor, Kagura possesses incredible physical strength, speed, and combat skills due to her Yato heritage. She has a bright personality, often seen as naive or childlike, but she’s also headstrong, quick to anger, and fiercely protective of her friends. Her appetite is almost insatiable, often eating in large quantities, and she has a comical weakness to sunlight due to her Yato blood.
-                    </p>
-                    <audio controls>
-                        <source src="audio/help me.mp3" type="audio/mpeg">
-                    </audio>
-                    <div class="button-container">
-                        <button onclick="window.open('https://gintama.fandom.com/wiki/Kagura', '_blank');">LEARN MORE</button>
-                    </div>
-                </div>
-            </div>
-            <div class="profile" id="shinpachi" style="display: none;">
-                <img src="images/af79f352c02e955ff45e4b90700fb205.jpg" alt="Shinpachi">
-                <div class="profile-content">
-                    <p class="name">Shinpachi Shimura</p>
-                    <p>
-                        Shinpachi is the more grounded, "normal" member of the group, serving as a straight man to the absurd situations around him. He is a kind and responsible young man, often concerned with finances and keeping his friends in line. Shinpachi is highly loyal to Gintoki, whom he views as a mentor and older brother figure. While not as physically strong as Kagura or Gintoki, Shinpachi is skilled in swordsmanship and martial arts, continuing the dojo traditions of his late father.
-                    </p>
-                    <audio controls>
-                        <source src="audio/shinpachi.mp3" type="audio/mpeg">
-                    </audio>
-                    <div class="button-container">
-                        <button onclick="window.open('https://gintama.fandom.com/wiki/Shinpachi_Shimura', '_blank');">LEARN MORE</button>
-                    </div>
-                </div>
-            </div>
-            <button class="nav-button next" onclick="nextSlide()">&#10095;</button>
-        </div>
-    </main>
+  <header class="site-header">
+    <div class="header-content">
+      <a href="index.html" class="brand-link">
+        <span class="hanko-seal" aria-hidden="true">銀</span>
+        <span class="brand-title">GINTAMA PROFILES</span>
+      </a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+      <nav id="primary-nav" class="main-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="profiles.html" class="active" aria-current="page">Profiles</a></li>
+          <li>
+            <a href="https://github.com/rhoii" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>My GitHub</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="kimono-strip" aria-hidden="true"></div>
+  </header>
 
-<script src="script.js"></script>
+  <main id="main-content" class="page-main">
+    <section id="profiles-app" class="page-stack" aria-label="Character Profiles">
+      <div class="profiles-banner">
+        <div>
+          <h1>Character Profiles</h1>
+          <p>Flip through Edo's finest with arrows, keyboard (&larr; / &rarr;), or the roster below.</p>
+        </div>
+      </div>
+
+      <div class="profiles-bar">
+        <div class="bar-top">
+          <div class="search-wrap">
+            <label for="character-search" class="sr-only">Search characters</label>
+            <input
+              type="search"
+              id="character-search"
+              class="search-input"
+              placeholder="Search characters, factions, weapons..."
+              autocomplete="off"
+            />
+            <button type="button" id="search-clear-btn" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <div class="bar-right">
+            <button type="button" id="random-char-btn" class="btn-paper">Random</button>
+            <span id="slide-counter" class="slide-counter" aria-live="polite" aria-atomic="true">1 / 13</span>
+          </div>
+        </div>
+        <div id="faction-filters" class="filter-tabs" role="group" aria-label="Filter by faction"></div>
+      </div>
+
+      <div class="profile-container" id="profile-carousel">
+        <button type="button" id="prev-slide-btn" class="nav-button prev" aria-label="Previous character">&#10094;</button>
+        <div id="profile-stage"></div>
+        <button type="button" id="next-slide-btn" class="nav-button next" aria-label="Next character">&#10095;</button>
+      </div>
+
+      <div id="profiles-empty" class="empty-state" hidden role="status" aria-live="polite">
+        <h2>No matching characters</h2>
+        <p id="empty-state-msg">Try clearing your search or switching back to All.</p>
+        <button type="button" id="reset-filters-btn" class="btn-ink">Show All Characters</button>
+      </div>
+
+      <div class="roster-strip" aria-label="All characters">
+        <span class="roster-strip-label">Jump to Character</span>
+        <div id="character-rail" class="character-rail" role="tablist" aria-label="Character list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kimono-strip" aria-hidden="true" style="margin: -20px -16px 18px; width: calc(100% + 32px);"></div>
+    <div class="footer-content">
+      <p>&copy; 2025 Gintama Profiles. All fan content is unofficial and created for personal enjoyment.</p>
+      <p>Created by <a href="https://github.com/rhoii" target="_blank" rel="noopener noreferrer" class="link">rhoii</a></p>
+    </div>
+  </footer>
+
+  <script src="data/characters.js"></script>
+  <script src="script.js"></script>
+  <script src="js/profiles.js"></script>
 </body>
 </html>

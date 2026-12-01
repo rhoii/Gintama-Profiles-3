@@ -1,56 +1,156 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Gintama Profiles, Hideaki Sorachi's series, major factions, story arcs, and a quick fan quiz." />
   <title>About - Gintama Profiles</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <!-- Consider adding a favicon and any meta description for SEO -->
 </head>
 <body>
-  <header>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
     <div class="header-content">
-      <h1>GINTAMA PROFILES</h1>
-      <nav class="main-nav">
+      <a href="index.html" class="brand-link">
+        <span class="hanko-seal" aria-hidden="true">銀</span>
+        <span class="brand-title">GINTAMA PROFILES</span>
+      </a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+      <nav id="primary-nav" class="main-nav" aria-label="Primary navigation">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About</a></li>
           <li><a href="profiles.html">Profiles</a></li>
-          <li><a href="https://github.com/rhoii" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-github"></i> My GitHub
-          </a></li>
+          <li>
+            <a href="https://github.com/rhoii" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>My GitHub</span>
+            </a>
+          </li>
         </ul>
       </nav>
-    </div>  
+    </div>
+    <div class="kimono-strip" aria-hidden="true"></div>
   </header>
 
-  <main class="container">
-    <section class="about-section">
-      <h2>About This Website</h2>
-      <p>This website is dedicated to the quirky and action-packed universe of <strong>Gintama</strong>, created by Hideaki Sorachi. It serves as a fan-driven resource to explore the rich characters and humor that make the series unique.</p>
+  <main id="main-content" class="page-main">
+    <div class="page-stack">
+      <section class="manga-panel about-editorial">
+        <h1>About This Website</h1>
+        <p>
+          This website is dedicated to the quirky, action-packed universe of <strong>Gintama</strong>, created by Hideaki Sorachi. It's a fan-made guide to explore the characters, voice clips, story arcs, and humor that make the series special.
+        </p>
 
-      <h3>What You'll Find Here</h3>
-      <ul>
-        <li><strong>Detailed character profiles:</strong> In-depth descriptions of main and supporting characters, their backgrounds, and story arcs.</li>
-        <li><strong>Media extras:</strong> Audio clips, images, and memorable quotes to bring the characters to life.</li>
-        <li><strong>Interactive features:</strong> User-friendly navigation, sliders, and galleries for an engaging browsing experience.</li>
-      </ul>
+        <h2>What You'll Find Here</h2>
+        <ul class="feature-list">
+          <li><strong>Character profiles:</strong> Backgrounds, quick facts, trivia, quotes, and meme voice clips for 13 main and supporting characters.</li>
+          <li><strong>Factions &amp; story arcs:</strong> A quick guide to Edo's major groups and the standout arcs worth revisiting.</li>
+          <li><strong>Fan trivia quiz:</strong> A short 8-question quiz to see how well you remember Kabukicho.</li>
+        </ul>
 
-      <h3>A Brief History of Gintama</h3>
-      <p>Originally serialized in 2003, <em>Gintama</em> blends samurai action with sci-fi and comedy, set in an alternate-history Edo period where aliens have invaded Earth. The series is celebrated for its witty humor, emotional depth, and breaking the fourth wall.</p>
+        <h2>A Brief History of Gintama</h2>
+        <p>
+          Originally serialized in 2003, <em>Gintama</em> blends samurai action with sci-fi and comedy in an alternate-history Edo where aliens called Amanto have taken over Earth. It's loved for switching effortlessly between absurd fourth-wall jokes and genuinely heartbreaking samurai drama.
+        </p>
 
-      <h3>About the Creator</h3>
-      <p>Hideaki Sorachi is the mangaka behind Gintama. His unique art style and storytelling approach have garnered a dedicated global fanbase.</p>
+        <h2>About the Creator</h2>
+        <p>
+          Hideaki Sorachi is the mangaka behind Gintama. His sharp comedic timing, distinctive characters, and heartfelt storytelling built one of anime and manga's most loyal fanbases.
+        </p>
+      </section>
 
-      <p>This fan project was created to share the love for Gintama and provide a comprehensive guide to new and longtime fans alike. Whether you're here to revisit favorite characters or discover hidden gems, we hope you enjoy your stay!</p>
-    </section>
+      <section class="manga-panel" aria-labelledby="factions-heading">
+        <div class="section-top">
+          <div>
+            <h2 id="factions-heading">Factions in Edo</h2>
+            <p class="section-note">Select any faction to view its members on the Profiles page.</p>
+          </div>
+        </div>
+        <div id="factions-grid" class="factions-grid"></div>
+      </section>
+
+      <section class="manga-panel" aria-labelledby="arcs-heading">
+        <div class="section-top">
+          <div>
+            <h2 id="arcs-heading">Major Story Arcs</h2>
+            <p class="section-note">Filter by tone or click a character name to jump straight to their profile.</p>
+          </div>
+          <div id="arc-filters" class="filter-tabs" role="group" aria-label="Filter story arcs">
+            <button type="button" class="filter-tab is-active" data-category="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-tab" data-category="serious" aria-pressed="false">Serious</button>
+            <button type="button" class="filter-tab" data-category="comedy" aria-pressed="false">Comedy</button>
+            <button type="button" class="filter-tab" data-category="hybrid" aria-pressed="false">Hybrid</button>
+          </div>
+        </div>
+        <div id="arcs-timeline" class="arcs-list"></div>
+      </section>
+
+      <section class="manga-panel" aria-labelledby="quiz-heading">
+        <div class="section-top">
+          <div>
+            <h2 id="quiz-heading">Quick Gintama Quiz</h2>
+            <p class="section-note">8 questions to test your memory of the series.</p>
+          </div>
+          <span id="quiz-best-score" class="slide-counter" hidden></span>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-meta-row">
+            <span id="quiz-progress-label">Question 1 of 8</span>
+            <span id="quiz-live-score">Score: 0</span>
+          </div>
+
+          <div id="quiz-question-view">
+            <h3 id="quiz-question-text" class="quiz-question"></h3>
+            <div id="quiz-options" class="quiz-options" role="group" aria-label="Answer choices"></div>
+            <div id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite" hidden></div>
+            <div class="quote-actions">
+              <button type="button" id="quiz-next-btn" class="btn-ink" hidden>Next Question</button>
+            </div>
+          </div>
+
+          <div id="quiz-result-view" class="quiz-result" hidden>
+            <h3 id="quiz-rank-title"></h3>
+            <p id="quiz-final-score"></p>
+            <p id="quiz-rank-comment"></p>
+            <div class="hero-actions">
+              <button type="button" id="quiz-restart-btn" class="btn-ink">Play Again</button>
+              <a href="profiles.html" class="btn-paper">Back to Profiles</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>
+  <footer class="site-footer">
+    <div class="kimono-strip" aria-hidden="true" style="margin: -20px -16px 18px; width: calc(100% + 32px);"></div>
     <div class="footer-content">
-      <p>© 2025 Gintama Profiles. All fan content is unofficial and for personal use only.</p>
-      <p>Created by <a href="https://github.com/rhoii" target="_blank" rel="noopener noreferrer">rhoii</a></p>
+      <p>&copy; 2025 Gintama Profiles. All fan content is unofficial and created for personal enjoyment.</p>
+      <p>Created by <a href="https://github.com/rhoii" target="_blank" rel="noopener noreferrer" class="link">rhoii</a></p>
     </div>
   </footer>
+
+  <script src="data/characters.js"></script>
+  <script src="data/lore.js"></script>
+  <script src="script.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>

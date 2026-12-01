@@ -1,0 +1,4 @@
+# Local agent loop specs & audit logs (keep local, exclude from repo)
+.agent-loop/
+.DS_Store
+Thumbs.db
