@@ -1,19 +1,8 @@
-/* ==========================================================================
-   Gintama Profiles — Lore, Series Stats, Story Arcs, Factions & Trivia Quiz
-   Zero-CORS client-side data module
-   ========================================================================== */
-
+/* Lore data: factions, story arcs, and trivia quiz */
 (function () {
   "use strict";
 
   window.GintamaData = window.GintamaData || {};
-
-  window.GintamaData.seriesStats = [
-    { label: "Manga Serialization", value: "2003–2019", detail: "Weekly Shonen Jump" },
-    { label: "Manga Chapters", value: "704", detail: "77 Collected Volumes" },
-    { label: "Anime Episodes", value: "367", detail: "Plus Movies & OVAs" },
-    { label: "Featured Profiles", value: "13", detail: "Across 5 Edo Factions" }
-  ];
 
   window.GintamaData.factions = [
     {
