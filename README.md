@@ -2,7 +2,7 @@
 
 A static HTML, CSS, and vanilla JavaScript fan site for **Gintama** (created by Hideaki Sorachi). Runs offline with no build step or dependencies.
 
-![gintama2](https://github.com/user-attachments/assets/3b17ca34-09ff-44bb-87cf-808f22746c8a)
+![Gintama Profiles](images/house.jpg)
 
 ## Pages
 
