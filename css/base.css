@@ -1,0 +1,128 @@
+/* Base tokens, reset, typography, accessibility, and animations */
+
+:root {
+  --ink: #151922;
+  --ink-soft: #3a4252;
+  --ink-muted: #5c6678;
+  --washi: #fcf9f1;
+  --washi-warm: #f3ecdc;
+  --washi-deep: #e7dec8;
+  --gintoki-blue: #2d7fc1;
+  --gintoki-sky: #60b6e8;
+  --teal: #179b83;
+  --crimson: #c93842;
+  --gold: #c78d24;
+  --char-accent: #2d7fc1;
+
+  --border-ink: 2.5px solid var(--ink);
+  --shadow-ink: 6px 6px 0 var(--ink);
+  --shadow-ink-sm: 4px 4px 0 var(--ink);
+
+  --font-display: "Oswald", "Impact", "Arial Narrow", sans-serif;
+  --font-jp: "Shippori Mincho", "Yu Mincho", "MS PMincho", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-color: #161d26;
+  background-image:
+    linear-gradient(180deg, rgba(16, 20, 28, 0.52) 0%, rgba(16, 20, 28, 0.72) 100%),
+    url("../images/house.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--gintoki-blue);
+  transition: color 0.18s ease;
+}
+
+a:hover {
+  color: var(--crimson);
+}
+
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -80px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--crimson);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-ink-sm);
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+@keyframes snapIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
