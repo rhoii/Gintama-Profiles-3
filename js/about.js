@@ -1,118 +1,80 @@
-/* About page: factions list, filterable story arcs, and Gintama trivia quiz */
+/* About page: factions grid, filterable story arcs, and Gintama trivia quiz */
 (function () {
   "use strict";
 
-  function renderFactions(factions, characters) {
+  function renderFactions(factions, characters, el) {
     const grid = document.getElementById("factions-grid");
     if (!grid || !Array.isArray(factions)) return;
 
     const counts = {};
-    (characters || []).forEach(function (c) {
+    (characters || []).forEach((c) => {
       counts[c.faction] = (counts[c.faction] || 0) + 1;
     });
 
     grid.textContent = "";
-    factions.forEach(function (f) {
-      const card = document.createElement("article");
-      card.className = "faction-card";
-      if (f.color) card.style.borderTopColor = f.color;
-
-      const h3 = document.createElement("h3");
-      h3.textContent = f.name;
-
-      const jp = document.createElement("span");
-      jp.className = "faction-jp";
-      jp.textContent = f.japaneseName || "";
-
-      const desc = document.createElement("p");
-      desc.textContent = f.description || "";
-
-      const foot = document.createElement("div");
-      foot.className = "faction-foot";
-
+    factions.forEach((f) => {
       const n = counts[f.id] || 0;
-      const count = document.createElement("span");
-      count.textContent = n + (n === 1 ? " character" : " characters");
-
-      const link = document.createElement("a");
-      link.className = "link";
-      link.href = "profiles.html?faction=" + encodeURIComponent(f.id);
-      link.textContent = "View →";
-
-      foot.appendChild(count);
-      foot.appendChild(link);
-      card.appendChild(h3);
-      card.appendChild(jp);
-      card.appendChild(desc);
-      card.appendChild(foot);
+      const card = el("article", { className: "faction-card" }, [
+        el("h3", { text: f.name }),
+        el("span", { className: "faction-jp", text: f.japaneseName || "" }),
+        el("p", { text: f.description || "" }),
+        el("div", { className: "faction-foot" }, [
+          el("span", { text: n + (n === 1 ? " character" : " characters") }),
+          el("a", {
+            className: "link",
+            href: "profiles.html?faction=" + encodeURIComponent(f.id),
+            text: "View →"
+          })
+        ])
+      ]);
+      if (f.color) card.style.borderTopColor = f.color;
       grid.appendChild(card);
     });
   }
 
-  function initArcs(arcs, characters) {
+  function initArcs(arcs, characters, el) {
     const listEl = document.getElementById("arcs-timeline");
     const filtersEl = document.getElementById("arc-filters");
     if (!listEl || !Array.isArray(arcs)) return;
 
-    const charMap = new Map();
-    (characters || []).forEach(function (c) { charMap.set(c.id, c); });
-
+    const charMap = new Map((characters || []).map((c) => [c.id, c]));
     let activeCat = "all";
 
     function render() {
       const items = activeCat === "all"
         ? arcs
-        : arcs.filter(function (a) { return a.category === activeCat; });
+        : arcs.filter((a) => a.category === activeCat);
 
       listEl.textContent = "";
-      items.forEach(function (arc) {
-        const row = document.createElement("article");
-        row.className = "arc-item";
+      items.forEach((arc) => {
+        const charLinks = (arc.featuredCharacters || [])
+          .map((id) => charMap.get(id))
+          .filter(Boolean)
+          .map((c) => el("a", {
+            className: "arc-char-link",
+            href: "profiles.html#" + encodeURIComponent(c.id),
+            text: c.name
+          }));
 
-        const top = document.createElement("div");
-        top.className = "arc-top";
-
-        const h3 = document.createElement("h3");
-        h3.textContent = arc.title;
-
-        const ep = document.createElement("span");
-        ep.className = "arc-ep";
-        ep.textContent = arc.episodes;
-
-        top.appendChild(h3);
-        top.appendChild(ep);
-
-        const p = document.createElement("p");
-        p.textContent = arc.summary;
-
-        row.appendChild(top);
-        row.appendChild(p);
-
-        if (Array.isArray(arc.featuredCharacters) && arc.featuredCharacters.length) {
-          const chars = document.createElement("div");
-          chars.className = "arc-chars";
-          arc.featuredCharacters.forEach(function (id) {
-            const c = charMap.get(id);
-            if (!c) return;
-            const a = document.createElement("a");
-            a.className = "arc-char-link";
-            a.href = "profiles.html#" + encodeURIComponent(c.id);
-            a.textContent = c.name;
-            chars.appendChild(a);
-          });
-          if (chars.children.length) row.appendChild(chars);
-        }
+        const row = el("article", { className: "arc-item" }, [
+          el("div", { className: "arc-top" }, [
+            el("h3", { text: arc.title }),
+            el("span", { className: "arc-ep", text: arc.episodes })
+          ]),
+          el("p", { text: arc.summary }),
+          charLinks.length ? el("div", { className: "arc-chars" }, charLinks) : null
+        ]);
 
         listEl.appendChild(row);
       });
     }
 
     if (filtersEl) {
-      filtersEl.addEventListener("click", function (event) {
+      filtersEl.addEventListener("click", (event) => {
         const btn = event.target.closest("button[data-category]");
         if (!btn) return;
         activeCat = btn.dataset.category;
-        filtersEl.querySelectorAll("button[data-category]").forEach(function (b) {
+        filtersEl.querySelectorAll("button[data-category]").forEach((b) => {
           const active = b.dataset.category === activeCat;
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", String(active));
@@ -124,7 +86,7 @@
     render();
   }
 
-  function initQuiz(questions, ranks) {
+  function initQuiz(questions, ranks, app) {
     const qView = document.getElementById("quiz-question-view");
     const rView = document.getElementById("quiz-result-view");
     const progEl = document.getElementById("quiz-progress-label");
@@ -140,10 +102,6 @@
     const restartBtn = document.getElementById("quiz-restart-btn");
 
     if (!qView || !optsEl || !Array.isArray(questions) || !questions.length) return;
-
-    const app = window.GintamaApp || {
-      storage: { get: function (_k, fb) { return fb; }, set: function () { return false; } }
-    };
 
     const total = questions.length;
     let idx = 0;
@@ -177,13 +135,13 @@
       }
 
       optsEl.textContent = "";
-      q.options.forEach(function (label, i) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "quiz-opt";
-        btn.dataset.optionIndex = String(i);
-        btn.textContent = label;
-        optsEl.appendChild(btn);
+      q.options.forEach((label, i) => {
+        optsEl.appendChild(app.el("button", {
+          type: "button",
+          className: "quiz-opt",
+          dataset: { optionIndex: String(i) },
+          text: label
+        }));
       });
     }
 
@@ -199,16 +157,15 @@
       }
       updateBest();
 
-      const match = (ranks || []).find(function (r) {
-        return score >= r.minScore && score <= r.maxScore;
-      }) || { rank: "Gintama Fan", comment: "Nice run!" };
+      const match = (ranks || []).find((r) => score >= r.minScore && score <= r.maxScore)
+        || { rank: "Gintama Fan", comment: "Nice run!" };
 
       if (rankEl) rankEl.textContent = match.rank;
       if (finalEl) finalEl.textContent = "You got " + score + " out of " + total + " right.";
       if (commentEl) commentEl.textContent = match.comment;
     }
 
-    optsEl.addEventListener("click", function (event) {
+    optsEl.addEventListener("click", (event) => {
       if (answered) return;
       const btn = event.target.closest("button[data-option-index]");
       if (!btn) return;
@@ -220,7 +177,7 @@
       const ok = chosen === q.answerIndex;
       if (ok) score += 1;
 
-      optsEl.querySelectorAll("button[data-option-index]").forEach(function (b) {
+      optsEl.querySelectorAll("button[data-option-index]").forEach((b) => {
         const i = parseInt(b.dataset.optionIndex, 10);
         b.disabled = true;
         if (i === q.answerIndex) b.classList.add("is-correct");
@@ -240,7 +197,7 @@
     });
 
     if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
+      nextBtn.addEventListener("click", () => {
         if (!answered) return;
         if (idx + 1 < total) {
           idx += 1;
@@ -252,7 +209,7 @@
     }
 
     if (restartBtn) {
-      restartBtn.addEventListener("click", function () {
+      restartBtn.addEventListener("click", () => {
         idx = 0;
         score = 0;
         renderQuestion();
@@ -265,10 +222,13 @@
     renderQuestion();
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  document.addEventListener("DOMContentLoaded", () => {
     const data = window.GintamaData || {};
-    renderFactions(data.factions, data.characters);
-    initArcs(data.arcs, data.characters);
-    initQuiz(data.quiz, data.quizRanks);
+    const app = window.GintamaApp;
+    if (!app) return;
+
+    renderFactions(data.factions, data.characters, app.el);
+    initArcs(data.arcs, data.characters, app.el);
+    initQuiz(data.quiz, data.quizRanks, app);
   });
 })();
